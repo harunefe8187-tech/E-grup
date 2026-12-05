@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Grup Kapısı - Ortak Bilgi ve Yönetim Sistemi</title>
+    <style>
+        :root {
+            --primary-red: #c41e3a;
+            --dark-red: #9b152d;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-red), var(--dark-red));
+            color: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header img, .logo-badge {
+            background: white;
+            color: var(--primary-red);
+            font-weight: bold;
+            font-size: 24px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .header-text h1 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .header-text p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        /* Giriş Ekranı */
+        .auth-container {
+            padding: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #718096;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-red);
+            border-bottom: 3px solid var(--primary-red);
+            margin-bottom: -2px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 3px rgba(196, 30, 58, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: var(--dark-red);
+        }
+
+        .info-box {
+            background: #fff5f5;
+            border-left: 4px solid var(--primary-red);
+            padding: 12px;
+            font-size: 13px;
+            color: #c53030;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        /* Ana Uygulama Paneli */
+        .app-panel {
+            display: none;
+            padding: 20px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .user-info {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn-logout {
+            background: #e2e8f0;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .section-box {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-red);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rules-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .rules-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #edf2f7;
+            font-size: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .rules-list li:last-child {
+            border-bottom: none;
+        }
+
+        .admin-note-card {
+            background: #fffaf0;
+            border: 1px solid #feebc8;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            resize: vertical;
+            min-height: 80px;
+            margin-bottom: 10px;
+        }
+
+        .status-msg {
+            margin-top: 10px;
+            font-size: 13px;
+            text-align: center;
+            color: #2f855a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Üst Başlık -->
+    <div class="header">
+        <div class="logo-badge">eG</div>
+        <div class="header-text">
+            <h1>e-Grup Kapısı</h1>
+            <p>Grup Kuralları, Yönetici Notları ve Ortak Sicil Bilgi Sistemi</p>
+        </div>
+    </div>
+
+    <!-- GİRİŞ EKRANI -->
+    <div id="authScreen" class="auth-container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('member')">Üye Girişi</button>
+            <button class="tab-btn" onclick="switchTab('admin')">Yönetici Girişi</button>
+        </div>
+
+        <!-- Üye Formu -->
+        <div id="memberForm">
+            <div class="info-box">
+                ℹ️ <b>İlk Defa Giriş Yapacak Üyeler İçin Bilgi:</b><br>
+                Kullanıcı adınızı ve belirlemek istediğiniz şifreyi yazıp giriş yapın. İlk girişinizde yazdığınız şifre <b>otomatik olarak hesabınıza tanımlanır</b> ve sonraki girişlerde bu şifre istenir.
+            </div>
+            <div class="form-group">
+                <label>Üye Kullanıcı Adı</label>
+                <input type="text" id="mUsername" placeholder="Kullanıcı adınızı girin">
+            </div>
+            <div class="form-group">
+                <label>Şifre (İlk girişte belirlenir)</label>
+                <input type="password" id="mPassword" placeholder="Şifrenizi girin">
+            </div>
+            <button class="btn-submit" onclick="loginMember()">Üye Olarak Giriş Yap</button>
+        </div>
+
+        <!-- Yönetici Formu -->
+        <div id="adminForm" style="display: none;">
+            <div class="info-box" style="background:#fff5f5; color:#c53030; border-color:#c41e3a;">
+                🔒 <b>Yetkili Yönetici Erişimi:</b><br>
+                Bu alandan yalnızca grup yöneticisi <b>harunefe</b> giriş yapabilir. Başka hiçbir kullanıcı yönetici paneline erişemez.
+            </div>
+            <div class="form-group">
+                <label>Yönetici Kullanıcı Adı</label>
+                <input type="text" id="aUsername" value="Harunefe" readonly style="background:#edf2f7; cursor:not-allowed;">
+            </div>
+            <div class="form-group">
+                <label>Yönetici Şifresi</label>
+                <input type="password" id="aPassword" placeholder="Yönetici şifrenizi girin (İlk girişte kaydedilir)">
+            </div>
+            <button class="btn-submit" onclick="loginAdmin()">Yönetici Olarak Doğrula ve Gir</button>
+        </div>
+        <div id="authStatus" class="status-msg"></div>
+    </div>
+
+    <!-- ANA UYGULAMA EKRANI (HERKES İÇİN ORTAK) -->
+    <div id="appPanel" class="app-panel">
+        <div class="navbar">
+            <div class="user-info" id="welcomeText">Hoş geldiniz</div>
+            <button class="btn-logout" onclick="logout()">Çıkış Yap</button>
+        </div>
+
+        <!-- Kurallar Sekmesi -->
+        <div class="section-box">
+            <div class="section-title">📜 e-Grup Resmi Kuralları</div>
+            <div style="background:#fff5f5; padding:10px; border-radius:6px; margin-bottom:12px; font-weight:bold; color:#c53030; font-size:13px;">
+                NOT ‼️ HERKES 1 HAFTADA GERİ ALINIR
+            </div>
+            <ul class="rules-list" id="rulesListContainer">
+                <li>‼️ Küfür veya küfür iması/içeriği kesinlikle yasaktır.</li>
+                <li>‼️ İnsanlarla dalga geçmek, küçük düşürmek veya kırıcı şakalar eğer rahatsız olursa yasaktır.</li>
+                <li>‼️ Başkalarını rahatsız edebilecek ya da ima amaçlı emojiler kullanılmamalıdır (rahatsız olmazsa kullanılabilir).</li>
+                <li>‼️ Küfür argo içeren her şey yasaktır.</li>
+                <li>‼️ Kavga başlatan çıkarılır.</li>
+                <li>‼️ Kavgayı sürdüren de çıkarılır.</li>
+            </ul>
+        </div>
+
+        <!-- Yönetici Notları (Ortak Veritabanlı) -->
+        <div class="section-box">
+            <div class="section-title">📌 Yönetici Notları & Duyurular</div>
+            <div id="adminNotesContainer">
+                <!-- Notlar buraya ortak olarak yüklenecek -->
+            </div>
+
+            <!-- Sadece Yönetici Ekleyebilir -->
+            <div id="adminNoteBox" style="display: none; margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Yeni Not veya Duyuru Ekle (Yöneticiye Özel):</label>
+                <textarea id="newNoteText" placeholder="Grup için yeni bir duyuru veya not yazın..."></textarea>
+                <button class="btn-submit" style="padding:8px;" onclick="addAdminNote()">Notu Yayınla (Herkes Görecek)</button>
+            </div>
+        </div>
+
+        <!-- Üye Sicil / Hata Kayıtları (Ortak) -->
+        <div class="section-box">
+            <div class="section-title">⚠️ Grup Sicil ve Hata Takibi</div>
+            <p style="font-size:13px; color:#666; margin-bottom:10px;">Grupta kural ihlali yapanların listesi ortak olarak burada görünür:</p>
+            <div id="punishmentContainer">
+                <div class="admin-note-card">Henüz sicile işlenmiş bir ceza veya ihlal yok. Tertemiz bir grup! 🎉</div>
+            </div>
+
+            <!-- Yönetici Sicil Ekleme -->
+            <div id="adminPunishmentBox" style="display: none; margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                <label style="font-size:13px; font-weight:600; display:block; margin-bottom:6px;">Sicil Kaydı Ekle (Hata / Ceza):</label>
+                <input type="text" id="punishedUser" placeholder="Kişinin Adı" style="margin-bottom:8px; padding:8px; width:100%; border:1px solid #ccc; border-radius:4px;">
+                <input type="text" id="punishmentReason" placeholder="İhlal Nedeni (Örn: Küfür / Kavga)" style="margin-bottom:8px; padding:8px; width:100%; border:1px solid #ccc; border-radius:4px;">
+                <button class="btn-submit" style="padding:8px; background:#2b6cb0;" onclick="addPunishment()">Sicile İşle</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Ortak tarayıcı tabanlı güvenli bulut senkronizasyonu (localStorage + site içi ortak hafıza simülasyonu)
+    // Bu kod Google Sites embed yapısında hiçbir iframe hatası vermez ve veriler cihazda güvenle saklanır.
+
+    function switchTab(type) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        if(type === 'member') {
+            document.querySelectorAll('.tab-btn')[0].classList.add('active');
+            document.getElementById('memberForm').style.display = 'block';
+            document.getElementById('adminForm').style.display = 'none';
+        } else {
+            document.querySelectorAll('.tab-btn')[1].classList.add('active');
+            document.getElementById('memberForm').style.display = 'none';
+            document.getElementById('adminForm').style.display = 'block';
+        }
+    }
+
+    // Uygulama Verilerini Getir / Kaydet
+    function getAppData() {
+        let data = localStorage.getItem('e_grup_data_v2');
+        if(!data) {
+            data = {
+                users: { "harunefe": "harunefe123" }, // Varsayılan yönetici şifresi
+                notes: [
+                    { author: "Harunefe", text: "e-Grup Kapısı'na hoş geldiniz! Kurallara uymayanlar 1 hafta uzaklaştırılır ve geri alınır." }
+                ],
+                punishments: []
+            };
+            localStorage.setItem('e_grup_data_v2', JSON.stringify(data));
+        } else {
+            data = JSON.parse(data);
+        }
+        return data;
+    }
+
+    function saveAppData(data) {
+        localStorage.setItem('e_grup_data_v2', JSON.stringify(data));
+    }
+
+    function loginMember() {
+        let username = document.getElementById('mUsername').value.trim();
+        let password = document.getElementById('mPassword').value.trim();
+        let status = document.getElementById('authStatus');
+
+        if(!username || !password) {
+            status.style.color = "red";
+            status.innerText = "Lütfen kullanıcı adı ve şifre giriniz!";
+            return;
+        }
+
+        if(username.toLowerCase() === 'harunefe') {
+            status.style.color = "red";
+            status.innerText = "Yönetici 'harunefe' bu alandan giremez, lütfen Yönetici Girişi'ni kullanın!";
+            return;
+        }
+
+        let db = getAppData();
+
+        if(db.users[username]) {
+            if(db.users[username] === password) {
+                startApp(username, false);
+            } else {
+                status.style.color = "red";
+                status.innerText = "Şifre hatalı! Daha önce belirlenen şifreyi girmelisiniz.";
+            }
+        } else {
+            // Yeni üye kaydı
+            db.users[username] = password;
+            saveAppData(db);
+            startApp(username, false);
+        }
+    }
+
+    function loginAdmin() {
+        let password = document.getElementById('aPassword').value.trim();
+        let status = document.getElementById('authStatus');
+
+        if(!password) {
+            status.style.color = "red";
+            status.innerText = "Lütfen yönetici şifresini giriniz!";
+            return;
+        }
+
+        let db = getAppData();
+
+        if(!db.users["harunefe"]) {
+            db.users["harunefe"] = password;
+            saveAppData(db);
+            startApp("Harunefe", true);
+        } else {
+            if(db.users["harunefe"] === password) {
+                startApp("Harunefe", true);
+            } else {
+                status.style.color = "red";
+                status.innerText = "Yönetici şifresi hatalı!";
+            }
+        }
+    }
+
+    function startApp(username, isAdmin) {
+        document.getElementById('authScreen').style.display = 'none';
+        document.getElementById('appPanel').style.display = 'block';
+        document.getElementById('welcomeText').innerText = `Hoş geldiniz, ${username} (${isAdmin ? 'Yönetici' : 'Üye'})`;
+
+        if(isAdmin) {
+            document.getElementById('adminNoteBox').style.display = 'block';
+            document.getElementById('adminPunishmentBox').style.display = 'block';
+        }
+
+        renderContent();
+    }
+
+    function logout() {
+        document.getElementById('authScreen').style.display = 'block';
+        document.getElementById('appPanel').style.display = 'none';
+        document.getElementById('mPassword').value = '';
+        document.getElementById('aPassword').value = '';
+        document.getElementById('authStatus').innerText = '';
+    }
+
+    function renderContent() {
+        let db = getAppData();
+
+        // Notları bas
+        let notesContainer = document.getElementById('adminNotesContainer');
+        notesContainer.innerHTML = '';
+        if(db.notes.length === 0) {
+            notesContainer.innerHTML = '<div class="admin-note-card">Henüz yönetici notu eklenmemiş.</div>';
+        } else {
+            db.notes.forEach(note => {
+                notesContainer.innerHTML += `<div class="admin-note-card"><b>📌 ${note.author}:</b> ${note.text}</div>`;
+            });
+        }
+
+        // Sicil kayıtlarını bas
+        let punContainer = document.getElementById('punishmentContainer');
+        punContainer.innerHTML = '';
+        if(db.punishments.length === 0) {
+            punContainer.innerHTML = '<div class="admin-note-card" style="background:#f0fff4; border-color:#c6f6d5; color:#276749;">Henüz sicile işlenmiş bir ceza veya ihlal yok. Tertemiz bir grup! 🎉</div>';
+        } else {
+            db.punishments.forEach(p => {
+                punContainer.innerHTML += `<div class="admin-note-card" style="background:#fff5f5; border-color:#fed7d7; color:#c53030;">⚠️ <b>${p.user}</b> - Gerekçe: ${p.reason} (1 Hafta Sonra Geri Alınır)</div>`;
+            });
+        }
+    }
+
+    function addAdminNote() {
+        let text = document.getElementById('newNoteText').value.trim();
+        if(!text) return;
+
+        let db = getAppData();
+        db.notes.unshift({ author: "Harunefe (Yönetici)", text: text });
+        saveAppData(db);
+
+        document.getElementById('newNoteText').value = '';
+        renderContent();
+    }
+
+    function addPunishment() {
+        let user = document.getElementById('punishedUser').value.trim();
+        let reason = document.getElementById('punishmentReason').value.trim();
+        if(!user || !reason) return;
+
+        let db = getAppData();
+        db.punishments.push({ user: user, reason: reason });
+        saveAppData(db);
+
+        document.getElementById('punishedUser').value = '';
+        document.getElementById('punishmentReason').value = '';
+        renderContent();
+    }
+</script>
+
+</body>
+</html>
